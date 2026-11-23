@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="servizify-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f62fe" />
+      <stop offset="100%" stop-color="#0043b3" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00bfa6" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Base Card -->
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#servizify-grad)" />
+  
+  <!-- Subtle inner glow -->
+  <rect x="7" y="7" width="106" height="106" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2" />
+  
+  <!-- Home Outline & Service Check Motif -->
+  <path d="M60 26 L92 50 L92 84 C92 88.4 88.4 92 84 92 L36 92 C31.6 92 28 88.4 28 84 L28 50 Z" 
+        fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Stylized 'S' Ribbon in the center -->
+  <path d="M72 44 C67 38 52 38 48 45 C44 52 50 58 60 62 C73 67 76 75 71 83 C65 91 48 90 44 82" 
+        fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        
+  <!-- Floating Accent Dot / Sparkle -->
+  <circle cx="82" cy="38" r="6" fill="url(#accent-grad)" stroke="#ffffff" stroke-width="2.5" />
+</svg>
