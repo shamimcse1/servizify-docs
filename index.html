@@ -269,14 +269,14 @@ kbd { padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2p
 
       <li class="nav-group">
         <div class="nav-row">
-          <a href="#finance-escrow" class="nav-section"><span class="nav-icon" aria-hidden="true">💰</span>Finance, Wallets & Escrow</a>
+          <a href="#finance-dues" class="nav-section"><span class="nav-icon" aria-hidden="true">💰</span>Finance & Commission Dues</a>
           <button type="button" class="nav-expand" aria-label="Toggle section"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
         <ul>
-          <li><a href="#double-entry-wallet">Double-Entry Wallet Ledger</a></li>
-          <li><a href="#commission-escrow">Commissions & Escrow Release</a></li>
-          <li><a href="#cod-cash-limit">COD Policy & Cash Due Limit</a></li>
-          <li><a href="#payouts-withdrawals">Withdrawals & Payout Accounts</a></li>
+          <li><a href="#dues-ledger">Provider Dues Ledger</a></li>
+          <li><a href="#commission-discounts">Commissions & Discounts</a></li>
+          <li><a href="#cod-cash-limit">Cash Payments & Cash Due Limit</a></li>
+          <li><a href="#paying-dues">Paying Dues Online</a></li>
         </ul>
       </li>
 
@@ -287,7 +287,7 @@ kbd { padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2p
         </div>
         <ul>
           <li><a href="#reviews-moderation">Reviews & Public Replies</a></li>
-          <li><a href="#customer-disputes">Disputes & Wallet Freezing</a></li>
+          <li><a href="#customer-disputes">Disputes & Recorded Outcomes</a></li>
           <li><a href="#warranty-claims">Warranty Claim Tracking</a></li>
           <li><a href="#sos-alerts">SOS Emergency Trigger</a></li>
           <li><a href="#support-tickets">Support Tickets & Attachments</a></li>
@@ -426,7 +426,7 @@ kbd { padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2p
 <p style="font-size: 18px; color: var(--muted); margin-top: -4px;">On-Demand Multi-Provider Home Service Marketplace Platform</p>
 
 <div class="tip">
-  <strong>Complete Marketplace Solution:</strong> Servizify consists of a <strong>Laravel 13 REST API & Blade Admin Panel</strong> alongside <strong>three native-performance Flutter mobile applications</strong> (Customer, Provider Partner, and Serviceman Pro). Includes live multi-party booking chat, Agora RTC in-app voice calls, double-entry financial ledgering, interactive Leaflet polygon geofencing, recurring bookings, and 8 payment methods.
+  <strong>Complete Marketplace Solution:</strong> Servizify consists of a <strong>Laravel 13 REST API & Blade Admin Panel</strong> alongside <strong>three native-performance Flutter mobile applications</strong> (Customer, Provider Partner, and Serviceman Pro). Includes live multi-party booking chat, Agora RTC in-app voice calls, cash payment to the provider on site, a provider commission dues ledger, interactive Leaflet polygon geofencing, recurring bookings, and 6 online payment gateways for provider dues and memberships.
 </div>
 
 <!-- ========================================================================= -->
@@ -467,17 +467,17 @@ flutter pub get &amp;&amp; flutter run
     <tr>
       <td><strong>Backend & Admin Panel</strong></td>
       <td>Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL / MariaDB</td>
-      <td>Central platform operations: Super Admin, Operations, Finance, Support. Manages catalog, geofencing, KYC, payouts, audit logs, and settings.</td>
+      <td>Central platform operations: Super Admin, Operations, Finance, Support. Manages catalog, geofencing, KYC, provider commission dues, audit logs, and settings.</td>
     </tr>
     <tr>
       <td><strong>Customer Mobile App</strong></td>
       <td>Flutter 3.x, GetX Architecture, Dio, Agora RTC</td>
-      <td>End users browse verified providers, book services, compare pros, chat, call in the app, track visits, and pay online.</td>
+      <td>End users browse verified providers, book services, compare pros, chat, call in the app, track visits, and pay the provider in cash on site.</td>
     </tr>
     <tr>
       <td><strong>Provider Partner App</strong></td>
       <td>Flutter 3.x, GetX Architecture, Dio, Agora RTC</td>
-      <td>Business owners manage incoming bookings, configure working hours/slots, manage service prices, dispatch servicemen, and request payouts.</td>
+      <td>Business owners manage incoming bookings, configure working hours/slots, manage service prices, dispatch servicemen, and pay commission dues online.</td>
     </tr>
     <tr>
       <td><strong>Serviceman Pro App</strong></td>
@@ -492,7 +492,7 @@ flutter pub get &amp;&amp; flutter run
 <figure class="arch">
 <svg viewBox="0 0 880 470" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="arch-title">Servizify architecture</title>
-  <desc id="arch-desc">The Customer, Provider and Serviceman apps call the Laravel backend's REST API. Admins use the admin panel in a browser. The backend stores data in MySQL or MariaDB and files in storage, runs a scheduler and a queue worker, and connects to optional services: Firebase, Agora, payment gateways, SMS gateways, SMTP email and OpenStreetMap tiles.</desc>
+  <desc id="arch-desc">The Customer, Provider and Serviceman apps call the Laravel backend's REST API. Admins use the admin panel in a browser. The backend stores data in MySQL or MariaDB and files in storage, runs a scheduler and a queue worker, and connects to optional services: Firebase, Agora, payment gateways (for provider dues and memberships), SMS gateways, SMTP email and OpenStreetMap tiles.</desc>
   <defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arch-ink"/></marker></defs>
   <g class="arch-app">
     <rect x="20" y="20" width="170" height="64" rx="10"/><text x="105" y="47">Customer app</text><text x="105" y="67" class="arch-sub">Flutter · iOS &amp; Android</text>
@@ -508,7 +508,7 @@ flutter pub get &amp;&amp; flutter run
   <g class="arch-core">
     <rect x="300" y="20" width="270" height="360" rx="14"/>
     <text x="435" y="50" class="arch-head">Laravel 13 backend</text>
-    <rect x="320" y="70" width="230" height="100" rx="8" class="arch-part"/><text x="435" y="102">REST API v1</text><text x="435" y="124" class="arch-sub">Sanctum tokens · JSON</text><text x="435" y="144" class="arch-sub">bookings, chat, wallet, calls</text>
+    <rect x="320" y="70" width="230" height="100" rx="8" class="arch-part"/><text x="435" y="102">REST API v1</text><text x="435" y="124" class="arch-sub">Sanctum tokens · JSON</text><text x="435" y="144" class="arch-sub">bookings, chat, dues, calls</text>
     <rect x="320" y="184" width="230" height="64" rx="8" class="arch-part"/><text x="435" y="211">Admin panel</text><text x="435" y="231" class="arch-sub">Blade · Tailwind · Alpine.js</text>
     <rect x="320" y="262" width="110" height="64" rx="8" class="arch-part"/><text x="375" y="289">Scheduler</text><text x="375" y="309" class="arch-sub">cron, every minute</text>
     <rect x="440" y="262" width="110" height="64" rx="8" class="arch-part"/><text x="495" y="289">Queue worker</text><text x="495" y="309" class="arch-sub">push · email · SMS</text>
@@ -525,7 +525,7 @@ flutter pub get &amp;&amp; flutter run
     <text x="750" y="48" class="arch-head">Optional services</text>
     <text x="750" y="84">Firebase</text><text x="750" y="102" class="arch-sub">push (FCM) · phone sign-in</text>
     <text x="750" y="142">Agora</text><text x="750" y="160" class="arch-sub">in-app voice calls</text>
-    <text x="750" y="200">Payment gateways</text><text x="750" y="218" class="arch-sub">Stripe · PayPal · Razorpay</text><text x="750" y="234" class="arch-sub">SSLCommerz · bKash · Nagad</text>
+    <text x="750" y="200">Payment gateways</text><text x="750" y="218" class="arch-sub">Stripe · PayPal · Razorpay</text><text x="750" y="234" class="arch-sub">SSLCommerz · bKash · Nagad</text><text x="750" y="250" class="arch-sub">dues · memberships</text>
     <text x="750" y="274">SMS gateways</text><text x="750" y="292" class="arch-sub">Twilio · SSL Wireless</text><text x="750" y="308" class="arch-sub">MSG91 · BulkSMSBD</text>
     <text x="750" y="348">SMTP email</text><text x="750" y="366" class="arch-sub">receipts · password resets</text>
     <text x="750" y="406">OpenStreetMap</text><text x="750" y="424" class="arch-sub">map tiles</text>
@@ -630,7 +630,7 @@ SERVIZIFY_DEMO_REGION=new_york   # or dhaka
 <p>With demo mode on:</p>
 <ul>
   <li><strong>The admin panel is read-only.</strong> Every page opens, but saving, deleting or approving shows <em>&ldquo;This is a live demo, so this change is switched off.&rdquo;</em> Only sign-in, sign-out and the panel language work. A banner on every page says so.</li>
-  <li><strong>The shared app accounts keep their identity.</strong> Name, photo, password, business details, team members, payout accounts, withdrawals and account deletion cannot be changed. Bookings, chat, reviews and new sign-ups still work, so visitors can try the full booking flow.</li>
+  <li><strong>The shared app accounts keep their identity.</strong> Name, photo, password, business details, team members and account deletion cannot be changed. Bookings, chat, reviews and new sign-ups still work, so visitors can try the full booking flow.</li>
   <li><strong>Every phone sign-in code is <code>123456</code></strong> and nothing is sent by SMS, so visitors can sign in to all three apps, including the Serviceman app.</li>
   <li><strong>The data resets every hour.</strong> The scheduler runs <code>php artisan servizify:reset-demo</code>, which wipes the database and seeds it again, so the cron line in <a href="#cron-scheduler">Task Scheduler</a> must be set up. The command refuses to run unless demo mode is on.</li>
 </ul>
@@ -788,13 +788,12 @@ server {
     <tr><th>Command</th><th>Frequency</th><th>Functionality</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>servizify:cancel-unpaid-bookings</code></td><td>Every minute</td><td>Releases slots and cancels bookings held in <code>awaiting_payment</code> after 15 minutes.</td></tr>
+    <tr><td><code>servizify:expire-payments</code></td><td>Every minute</td><td>Expires online payments for provider dues and memberships that were started but never completed.</td></tr>
     <tr><td><code>servizify:expire-bookings</code></td><td>Every minute</td><td>Closes bookings not accepted by providers within the timeout limit (default 15 mins).</td></tr>
     <tr><td><code>servizify:expire-calls</code></td><td>Every minute</td><td>Cleans up unanswered ringing calls (45s timeout) and enforces maximum call length limits.</td></tr>
     <tr><td><code>servizify:send-campaigns</code></td><td>Every minute</td><td>Dispatches scheduled marketing push notification campaigns in batched chunks.</td></tr>
     <tr><td><code>servizify:generate-recurring-bookings</code></td><td>Hourly</td><td>Generates upcoming visit instances for weekly/monthly recurring series a few days in advance.</td></tr>
     <tr><td><code>servizify:remind-memberships</code></td><td>Hourly</td><td>Sends push notifications and inbox reminders 3 days before a customer membership expires.</td></tr>
-    <tr><td><code>servizify:release-earnings</code></td><td>Every 15 minutes</td><td>Releases escrow earnings from completed bookings into provider spendable wallet balances once the dispute window closes.</td></tr>
     <tr><td><code>servizify:reset-demo</code></td><td>Hourly, demo mode only</td><td>Wipes the database and seeds the demo data again on a <a href="#live-demo-mode">live demo server</a>.</td></tr>
     <tr><td><code>servizify:process-account-deletions</code></td><td>Daily</td><td>Permanently cleans personal data, KYC documents, and tokens for accounts past the 30-day grace period.</td></tr>
   </tbody>
@@ -823,7 +822,7 @@ stopwaitsecs=3600
 <figure><img src="assets/screenshots/admin/a01-dashboard.png" alt="The admin dashboard: the setup checklist, booking figures and revenue for the chosen period." loading="lazy"><figcaption>Figure 5: The admin dashboard: the setup checklist, booking figures and revenue for the chosen period.</figcaption></figure>
 
 <h3 id="roles-permissions">Roles & Permissions (RBAC)</h3>
-<p>Servizify features enterprise-grade Role-Based Access Control (RBAC). The platform includes 4 built-in system roles and allows Super Admins to create custom administrative roles with granular capability sets across <strong>31 distinct modules</strong>.</p>
+<p>Servizify features enterprise-grade Role-Based Access Control (RBAC). The platform includes 4 built-in system roles and allows Super Admins to create custom administrative roles with granular capability sets across <strong>30 distinct modules</strong>.</p>
 <table>
   <thead>
     <tr><th>Role</th><th>Access Level</th><th>Permissions Granted</th></tr>
@@ -841,8 +840,8 @@ stopwaitsecs=3600
     </tr>
     <tr>
       <td><strong>Finance</strong></td>
-      <td>Monetary & Payouts</td>
-      <td><code>wallet.*</code>, <code>payments.*</code>, <code>payouts.*</code>, <code>commissions.*</code>, <code>coupons.*</code>, <code>referrals.*</code>, <code>subscriptions.*</code>, <code>reports.*</code>.</td>
+      <td>Money & Commission Dues</td>
+      <td><code>wallet.*</code> (provider dues), <code>payments.*</code>, <code>commissions.*</code>, <code>coupons.*</code>, <code>referrals.*</code>, <code>subscriptions.*</code>, <code>reports.*</code>.</td>
     </tr>
     <tr>
       <td><strong>Support</strong></td>
@@ -921,7 +920,7 @@ stopwaitsecs=3600
   <li><strong>Admin Verification:</strong> Admins review submissions in the <strong>Admin &rarr; KYC Verification</strong> queue. Admins approve or reject individual documents with clear rejection notes. A provider can only be activated once all mandatory documents are approved.</li>
 </ol>
 <figure><img src="assets/screenshots/admin/a04-providers.png" alt="Providers: business, owner, city, zones, commission and status." loading="lazy"><figcaption>Figure 14: Providers: business, owner, city, zones, commission and status.</figcaption></figure>
-<figure><img src="assets/screenshots/admin/a05-provider-detail.png" alt="A provider&#x27;s page: KYC documents, business details, wallet and commission." loading="lazy"><figcaption>Figure 15: A provider's page: KYC documents, business details, wallet and commission.</figcaption></figure>
+<figure><img src="assets/screenshots/admin/a05-provider-detail.png" alt="A provider&#x27;s page: KYC documents, business details, commission dues and commission rate." loading="lazy"><figcaption>Figure 15: A provider's page: KYC documents, business details, commission dues and commission rate.</figcaption></figure>
 
 <h3 id="provider-offerings">Custom Offerings & Prices</h3>
 <p>Approved providers select which master services they offer from the platform catalog, specify their own service price within the admin-approved min/max price range, and define unit prices for add-ons. Providers can toggle specific services active or inactive at any time.</p>
@@ -946,76 +945,87 @@ stopwaitsecs=3600
 <h2 id="booking-lifecycle"><span class="hi" aria-hidden="true">📅</span>Bookings & Job Execution</h2>
 
 <h3 id="booking-state-machine">State Machine & Timelines</h3>
-<p>Every booking follows an immutable, verified status lifecycle tracked on a visual timeline:</p>
-<pre><code>[Customer Checkout] 
+<p>Every booking follows an immutable, verified status lifecycle tracked on a visual timeline. A booking is never held for payment: it starts as <code>pending</code>, its <code>payment_method</code> is always <code>cod</code>, and its <code>payment_status</code> moves from <code>unpaid</code> to <code>paid</code> when the job is completed. Customers can cancel without any fee; which statuses can be cancelled, and by whom, follows the rules below.</p>
+<pre><code>[Customer Checkout: pay the provider on site]
        │
        ▼
-(awaiting_payment) ──[Paid Online]──► (pending) ──[Accept Timeout]──► (not_answered)
-       │                                 │
- [Unpaid Cancel]                   [Provider Accept]
-       ▼                                 ▼
-  (cancelled)                       (accepted) ──[Provider/Customer Cancel]──► (cancelled)
-                                         │
-                                   [On The Way]
-                                         ▼
-                                   (on_the_way)
-                                         │
-                                   [Start Work]
-                                         ▼
-                                   (in_progress) ──► [Cannot Cancel While In Progress]
-                                         │
-                                [Complete + Sign]
-                                         ▼
-                                    (completed)
+   (pending) ──[Accept Timeout]──► (not_answered)
+       │
+ [Provider Accept]
+       ▼
+  (accepted) ──[Provider/Customer Cancel]──► (cancelled)
+       │
+ [On The Way]
+       ▼
+ (on_the_way)
+       │
+ [Start Work]
+       ▼
+ (in_progress) ──► [Cannot Cancel While In Progress]
+       │
+[Complete + Sign]
+       ▼
+  (completed) ──► payment_status: paid (cash collected)
 </code></pre>
 <figure><img src="assets/screenshots/admin/a02-bookings.png" alt="Bookings with status filters, the provider, the total and the payment." loading="lazy"><figcaption>Figure 18: Bookings with status filters, the provider, the total and the payment.</figcaption></figure>
 <figure><img src="assets/screenshots/admin/a03-booking-detail.png" alt="A booking&#x27;s page: services, timeline, chat, the people involved and serviceman assignment." loading="lazy"><figcaption>Figure 19: A booking's page: services, timeline, chat, the people involved and serviceman assignment.</figcaption></figure>
 
 <h3 id="rescheduling-workflow">Customer Rescheduling Workflow</h3>
-<p>Customers can self-reschedule a pending or accepted booking to a different open slot of the same provider free of charge up to the cancellation deadline:</p>
+<p>Customers can self-reschedule a pending or accepted booking to a different open slot of the same provider free of charge:</p>
 <ul>
   <li>If the booking is still pending (awaiting provider acceptance), the schedule updates immediately.</li>
   <li>If already accepted, rescheduling creates a pending request. The provider's app displays a prompt: <strong>Accept New Time</strong> or <strong>Keep Booked Time</strong>. If declined or expired, the original booking time is preserved.</li>
   <li>Maximum reschedule limit per booking is configurable in <code>Settings &rarr; Bookings</code> (default 1).</li>
+  <li>Customers can ask for another time until <strong>Reschedule up to (hours before the visit)</strong> in <code>Settings &rarr; Bookings &rarr; Booking rules</code> (default 24). Canceling stays free at any time before the job starts.</li>
 </ul>
 
 <h3 id="extra-charges-signature">On-Site Extras & Digital Customer Signature</h3>
 <ul>
-  <li><strong>On-Site Extra Charges:</strong> If unforeseen parts or labor are required during an in-progress job, the technician submits an Extra Charge with a description and price. The customer instantly receives an in-app prompt to <strong>Approve</strong> or <strong>Decline</strong>. Approved charges are added to the invoice (payable via wallet or cash on site).</li>
-  <li><strong>Photo Evidence:</strong> Technicians can upload up to 3 "Before Work" photos and 3 "After Work" photos as proof of service completion.</li>
+  <li><strong>On-Site Extra Charges:</strong> If unforeseen parts or labor are required during an in-progress job, the technician submits an Extra Charge with a description and price. The customer instantly receives an in-app prompt to <strong>Approve</strong> or <strong>Decline</strong>. Approved charges are added to the invoice and paid in cash at the visit.</li>
+  <li><strong>Photo Evidence:</strong> Technicians can upload up to 5 "Before Work" photos and 5 "After Work" photos as proof of service completion.</li>
   <li><strong>Digital Signature Pad:</strong> Upon completion, the customer signs directly on the technician's phone screen. The signature is vectorized into an image attachment stored with the booking audit record.</li>
 </ul>
 
 
 
 <h3 id="recurring-series">Recurring Subscriptions</h3>
-<p>Customers can book repeating visits (Weekly or Monthly) with automated slot reservations. The hourly <code>servizify:generate-recurring-bookings</code> task creates each visit 3 days ahead at the provider's active price, automatically bypassing holidays and sending reminders. Customers can cancel an entire recurring series at any time; the usual late-cancellation fee applies only to an accepted visit that is due soon.</p>
+<p>Customers can book repeating visits (Weekly or Monthly) with automated slot reservations. The hourly <code>servizify:generate-recurring-bookings</code> task creates each visit 3 days ahead at the provider's active price, automatically bypassing holidays and sending reminders. Customers can cancel an entire recurring series at any time, with no cancellation fee. Every visit in a series is paid in cash on site.</p>
 
 <!-- ========================================================================= -->
-<!-- SECTION: FINANCE, WALLETS & ESCROW -->
+<!-- SECTION: FINANCE & COMMISSION DUES -->
 <!-- ========================================================================= -->
-<h2 id="finance-escrow"><span class="hi" aria-hidden="true">💰</span>Finance, Wallets & Escrow</h2>
+<h2 id="finance-dues"><span class="hi" aria-hidden="true">💰</span>Finance & Commission Dues</h2>
 
-<h3 id="double-entry-wallet">Double-Entry Wallet Ledger</h3>
-<p>Every customer and provider has an in-app digital wallet managed by <code>WalletService</code>. The system maintains two balances: <strong>Spendable Balance</strong> and <strong>Held Balance</strong>. Every debit and credit is written to an append-only ledger transaction with row-level database locking, ensuring wallets can never be altered or corrupted.</p>
-<figure><img src="assets/screenshots/admin/a12-transactions.png" alt="Transactions: every wallet movement; entries are never edited." loading="lazy"><figcaption>Figure 20: Transactions: every wallet movement; entries are never edited.</figcaption></figure>
-<figure><img src="assets/screenshots/admin/a14-wallets.png" alt="Wallets: provider balances, held earnings and commission owed from cash bookings." loading="lazy"><figcaption>Figure 21: Wallets: provider balances, held earnings and commission owed from cash bookings.</figcaption></figure>
+<div class="note">
+  <strong>The platform never holds or transfers customer or provider money.</strong> Customers pay the provider (or its serviceman) in cash on site. The only online payments go to the platform itself: provider commission dues and customer memberships.
+</div>
 
-<h3 id="commission-escrow">Commissions & Escrow Release</h3>
+<h3 id="dues-ledger">Provider Dues Ledger</h3>
+<p>Each provider has a commission dues ledger: a statement of what it owes the platform from cash jobs. Every line is written to an append-only ledger with row-level database locking, so entries are never edited. Customers have no balance on the platform.</p>
+<ul>
+  <li><strong>Balance:</strong> a balance below zero is commission owed. A positive balance is a credit that offsets future commission; it is never paid out.</li>
+  <li><strong>Line types:</strong> <code>commission</code> (debited when a cash job is completed), <code>dues_payment</code> (an online dues payment), <code>admin_credit</code> and <code>admin_debit</code> (manual adjustments), and <code>dispute_penalty</code> (see <a href="#customer-disputes">Disputes</a>).</li>
+  <li><strong>Admin:</strong> <strong>Admin &rarr; Finance &rarr; Provider dues</strong> lists what each provider owes, opens a provider's statement and lets finance staff add an adjustment.</li>
+</ul>
+<figure><img src="assets/screenshots/admin/a12-transactions.png" alt="Transactions: every dues ledger line; entries are never edited." loading="lazy"><figcaption>Figure 20: Transactions: every dues ledger line; entries are never edited.</figcaption></figure>
+<figure><img src="assets/screenshots/admin/a14-dues.png" alt="Provider dues: the commission each provider owes from cash bookings." loading="lazy"><figcaption>Figure 21: Provider dues: the commission each provider owes from cash bookings.</figcaption></figure>
+
+<h3 id="commission-discounts">Commissions & Platform-Funded Discounts</h3>
 <ul>
   <li><strong>Commission Calculation Hierarchy:</strong>
     <code>Provider Custom Rate</code> &rarr; <code>Category Custom Rate</code> &rarr; <code>Platform Default Rate (Settings)</code>.
     Supports either percentage basis points or fixed flat fees per booking line.
   </li>
-  <li><strong>Escrow Protection:</strong> For online prepaid bookings, the provider's net earnings are deposited into their <strong>Held Balance</strong> upon job completion. The platform holds funds in escrow during the review and dispute window (default 48 hours). The scheduled command <code>servizify:release-earnings</code> releases held funds into the spendable balance once the escrow window elapses.</li>
+  <li><strong>Settlement:</strong> when a job is completed, the provider has collected the total in cash, and the platform's commission is debited from its dues ledger.</li>
+  <li><strong>Platform-funded discounts:</strong> platform-funded coupons, referral coupons and membership discounts come out of the platform's commission and are capped at it. Checkout limits the discount so it never exceeds the commission, so the platform never owes a provider money and the provider's share is not reduced.</li>
 </ul>
 <figure><img src="assets/screenshots/admin/s05-finance.png" alt="Settings → Finance: platform commission, VAT on commission and customer tax." loading="lazy"><figcaption>Figure 22: Settings &rarr; Finance: platform commission, VAT on commission and customer tax.</figcaption></figure>
 
-<h3 id="cod-cash-limit">COD Policy & Cash Due Limit</h3>
-<p>For Cash on Delivery (COD) jobs, the provider/serviceman collects the full booking total directly from the customer. The platform's commission fee is debited from the provider's spendable wallet balance (allowing it to become negative). If a provider's negative balance exceeds the <strong>Cash Due Limit</strong> (<code>finance.cod_due_limit</code>, default 500 in the platform currency; 0 means no limit), the provider is temporarily restricted from taking cash jobs until they settle their dues via the in-app <strong>Pay Dues</strong> button.</p>
+<h3 id="cod-cash-limit">Cash Payments & Cash Due Limit</h3>
+<p>Every booking is paid in cash on site: the provider or serviceman collects the booking total, including any approved extra charges, directly from the customer. The platform's commission is added to the provider's dues. If a provider owes more than the <strong>Cash Due Limit</strong> (<code>finance.cod_due_limit</code>, default 500 in the platform currency; 0 means no limit), it is hidden from customers in the catalog and at checkout and gets no new bookings until it pays its dues.</p>
 
-<h3 id="payouts-withdrawals">Withdrawals & Payout Accounts</h3>
-<p>Providers can link bank accounts or mobile financial accounts (bKash, Nagad, Stripe) and submit withdrawal requests from their spendable balance above the minimum withdrawal amount (default 50 in the platform currency). Finance administrators review and disburse payouts in <strong>Admin &rarr; Finance &rarr; Withdrawals</strong>, inputting the banking transaction reference number.</p>
+<h3 id="paying-dues">Paying Dues Online</h3>
+<p>The <strong>Dues</strong> tab of the Provider app shows the amount owed, the cash limit, the monthly and total figures, and the statement. <strong>Pay Dues</strong> opens one of the enabled <a href="#payment-gateways">payment gateways</a> in the <a href="#in-app-webview-flow">in-app WebView</a>; the amount can be part of the dues or all of it, and is capped at what is owed. A confirmed payment adds a <code>dues_payment</code> line to the ledger. A payment that is started but never completed is expired by the <code>servizify:expire-payments</code> scheduled task.</p>
 
 
 
@@ -1028,8 +1038,8 @@ stopwaitsecs=3600
 <p>Customers can leave a 1-5 star review and comment within 14 days of job completion. Providers can post a public reply to any review directly from the Provider App. Administrators can hide abusive or fraudulent reviews with documented moderation reasons.</p>
 <figure><img src="assets/screenshots/admin/a25-reviews.png" alt="Reviews: ratings and comments, with a hide action." loading="lazy"><figcaption>Figure 23: Reviews: ratings and comments, with a hide action.</figcaption></figure>
 
-<h3 id="customer-disputes">Customer Disputes & Escrow Freezing</h3>
-<p>If work is substandard, the customer can open an official dispute within 7 days, uploading up to 3 photo attachments. Opening a dispute automatically <strong>freezes the provider's held escrow funds</strong>. Administrators arbitrate the dispute thread and can execute a full or partial refund from the frozen funds back to the customer's wallet.</p>
+<h3 id="customer-disputes">Customer Disputes & Recorded Outcomes</h3>
+<p>If work is substandard, the customer can open an official dispute within 7 days, uploading up to 3 photo attachments. Administrators review the dispute thread and record the outcome, including any refund the customer and the provider agreed on. The provider pays that refund to the customer directly; nothing is credited through the platform. The admin can also add an optional penalty to the provider's dues, which appears as a <code>dispute_penalty</code> line in its <a href="#dues-ledger">dues ledger</a>.</p>
 
 <h3 id="warranty-claims">Warranty Claim Tracking</h3>
 <p>Each service item retains its original warranty snapshot. If an appliance fails within the warranty period (e.g. 30 days), the customer taps <strong>Claim Warranty</strong>, providing photo evidence. Admins coordinate a free revisit with the original provider.</p>
@@ -1049,7 +1059,7 @@ stopwaitsecs=3600
 
 <h3 id="coupons-surge">Coupons & Surge Pricing Rules</h3>
 <ul>
-  <li><strong>Promo Coupons:</strong> Percentage or fixed discounts with optional maximum discount caps, minimum order value, total usage limits, and category/provider restrictions. Supports <strong>Platform-Funded</strong> (the platform subsidizes the discount so provider earnings remain on full price) or <strong>Provider-Funded</strong>.</li>
+  <li><strong>Promo Coupons:</strong> Percentage or fixed discounts with optional maximum discount caps, minimum order value, total usage limits, and category/provider restrictions. Supports <strong>Platform-Funded</strong> (the discount comes out of the platform's commission and is capped at it, so the provider's share is not reduced) or <strong>Provider-Funded</strong>. A coupon can also belong to one customer, as referral coupons do.</li>
   <li><strong>Surge Pricing Engine:</strong> Configure dynamic multipliers (e.g. <code>1.25x</code>) triggered by specific geographic zones, service categories, days of the week, or holiday date ranges (supporting overnight windows). Applied transparently at checkout.</li>
 </ul>
 
@@ -1057,13 +1067,13 @@ stopwaitsecs=3600
 <p>Super Admins can create recurring VIP membership tiers (e.g. <em>Gold Plan</em>, <em>Silver Plan</em>) with monthly or annual pricing in <strong>Admin &rarr; Marketing &rarr; Membership Plans</strong>:</p>
 <ul>
   <li>Members receive automated percentage discounts (e.g. 10% off, capped at a set amount per visit) on every booking.</li>
-  <li>Discounts are platform-subsidized: the provider receives their standard earning on full service value.</li>
-  <li>Customers purchase memberships via their digital wallet or online payment gateways with automated renewal reminders.</li>
+  <li>Discounts are platform-funded: they come out of the platform's commission and are capped at it, so the provider's share is not reduced.</li>
+  <li>Customers buy memberships online through one of the enabled <a href="#payment-gateways">payment gateways</a>, with automated renewal reminders.</li>
 </ul>
 
 <h3 id="refer-earn">Refer & Earn Program</h3>
-<p>Built-in viral growth engine. Every customer receives a unique referral code. Tapping <strong>Invite Friends</strong> opens the native operating system share sheet with customized store links. When an invited friend signs up and completes their first booking, both users receive instant wallet credit rewards configured in <code>Settings &rarr; Marketing</code>.</p>
-<figure><img src="assets/screenshots/admin/s07-marketing.png" alt="Settings → Referrals: switch the program on and set both rewards." loading="lazy"><figcaption>Figure 24: Settings &rarr; Referrals: switch the program on and set both rewards.</figcaption></figure>
+<p>Built-in viral growth engine. Every customer receives a unique referral code. Tapping <strong>Invite Friends</strong> opens the native operating system share sheet with customized store links. When an invited friend signs up and their first booking is completed, the referrer and the new customer each get a personal one-time coupon, with values set in <code>Settings &rarr; Marketing</code>. No money is added to any account. Each coupon can be used once, only by its owner, by entering its code at checkout; the <strong>Refer &amp; Earn</strong> screen lists the coupons a customer has earned. Referral coupons are platform-funded and capped at the commission like other platform-funded discounts.</p>
+<figure><img src="assets/screenshots/admin/s07-marketing.png" alt="Settings → Referrals: switch the program on and set both coupon values." loading="lazy"><figcaption>Figure 24: Settings &rarr; Referrals: switch the program on and set both coupon values.</figcaption></figure>
 
 <h3 id="push-campaigns">Push Notification Campaigns</h3>
 <p>Broadcast targeted marketing promotions directly to user notification bars. In <strong>Admin &rarr; Marketing &rarr; Push Campaigns</strong>, compose rich notifications, select your target audience (<em>Customers</em>, <em>Providers</em>, <em>Servicemen</em>, or <em>All</em>), and dispatch immediately or schedule for a specific date and time.</p>
@@ -1136,15 +1146,13 @@ stopwaitsecs=3600
 <!-- ========================================================================= -->
 <h2 id="payment-gateways"><span class="hi" aria-hidden="true">💳</span>Payment Gateways Setup</h2>
 
-<p>Servizify supports 8 global and regional payment methods. Configure gateway keys in <strong>Admin &rarr; Super Admin &rarr; Payment Gateways</strong>. An online gateway is offered in the apps only when it is switched on, its keys are set, and it can charge the platform currency (<strong>Settings &rarr; Currency &amp; region</strong>):</p>
+<p>Bookings are always paid in cash to the provider on site, so no gateway is needed to take bookings. Servizify supports 6 global and regional online payment gateways, used only for payments to the platform itself: provider commission dues and customer memberships. Configure gateway keys in <strong>Admin &rarr; Super Admin &rarr; Payment Gateways</strong>. An online gateway is offered in the apps only when it is switched on, its keys are set, and it can charge the platform currency (<strong>Settings &rarr; Currency &amp; region</strong>):</p>
 
 <table>
   <thead>
     <tr><th>Gateway</th><th>Regions / Currencies</th><th>Required Credentials</th><th>Webhook Endpoint</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Cash on Delivery</strong></td><td>Universal</td><td>Enable toggle, COD Due Limit</td><td>N/A</td></tr>
-    <tr><td><strong>In-App Wallet</strong></td><td>Universal</td><td>Enable toggle, Min/Max Top-up</td><td>N/A</td></tr>
     <tr><td><strong>Stripe Checkout</strong></td><td>Global (any platform currency; Stripe itself decides which it accepts)</td><td>Publishable Key, Secret Key, Webhook Secret</td><td><code>/payments/notify/stripe</code></td></tr>
     <tr><td><strong>bKash Tokenized</strong></td><td>Bangladesh (BDT only)</td><td>App Key, App Secret, Username, Password</td><td><code>/payments/notify/bkash</code></td></tr>
     <tr><td><strong>SSLCommerz</strong></td><td>Bangladesh (BDT, USD, EUR, GBP, SGD, INR, MYR, CAD, AUD)</td><td>Store ID, Store Password, Sandbox mode</td><td><code>/payments/notify/sslcommerz</code></td></tr>
@@ -1153,7 +1161,7 @@ stopwaitsecs=3600
     <tr><td><strong>Nagad Online</strong></td><td>Bangladesh (BDT only)</td><td>Merchant ID, Public Key, Private Key</td><td><code>/payments/notify/nagad</code></td></tr>
   </tbody>
 </table>
-<figure><img src="assets/screenshots/admin/s11-payments.png" alt="Settings → Payment gateways: cash, wallet and a switch for each gateway." loading="lazy"><figcaption>Figure 36: Settings &rarr; Payment gateways: cash, wallet and a switch for each gateway.</figcaption></figure>
+<figure><img src="assets/screenshots/admin/s11-payments.png" alt="Settings → Payment gateways: a switch and keys for each online gateway." loading="lazy"><figcaption>Figure 36: Settings &rarr; Payment gateways: a switch and keys for each online gateway.</figcaption></figure>
 
 <h3 id="stripe-setup">Stripe Checkout &amp; Webhooks</h3>
 <p>Stripe provides global credit and debit card processing (Visa, Mastercard, American Express, Apple Pay, Google Pay). Setup steps:</p>
@@ -1197,9 +1205,9 @@ stopwaitsecs=3600
 </ul>
 
 <h3 id="in-app-webview-flow">In-App WebView Gateway Flow</h3>
-<p>All online payment gateways open inside an in-app WebView. When the customer returns, or the gateway posts its notification to <code>/payments/notify/{gateway}</code>, nothing from the browser or the app is trusted:</p>
+<p>All online payment gateways open inside an in-app WebView: in the Provider app to pay commission dues, and in the Customer app to buy a membership. When the user returns, or the gateway posts its notification to <code>/payments/notify/{gateway}</code>, nothing from the browser or the app is trusted:</p>
 <ul>
-  <li>The server asks the gateway's own API for every result and accepts a payment only when the gateway confirms it as paid with the <strong>same amount and currency</strong>. Only then does the booking move to <code>pending</code> (or the top-up, membership or dues payment complete).</li>
+  <li>The server asks the gateway's own API for every result and accepts a payment only when the gateway confirms it as paid with the <strong>same amount and currency</strong>. Only then does the membership or dues payment complete. A payment that is started but never completed is expired by the <code>servizify:expire-payments</code> scheduled task.</li>
   <li>A gateway transaction can pay <strong>only one payment</strong>: each <code>(gateway, transaction ID)</code> pair is unique in the <code>payments</code> table, so a reused transaction ID cannot pay a second order.</li>
   <li>Sign-in and password-reset code checks are rate limited per phone number or email (<code>rate_limits.otp_checks_per_contact_minute</code> in <code>config/servizify.php</code>, 10 per minute by default), on top of the per-network limits, so codes cannot be guessed by spreading attempts across IP addresses.</li>
 </ul>
@@ -1257,11 +1265,11 @@ GOOGLE_IOS_CLIENT_ID=
   <li><strong>Authentication Hub:</strong> Phone number OTP sign-in (via Firebase Phone Auth or server SMS), Email sign-in/registration, Google Sign-In, and Apple ID sign-in on iOS. Includes full guest browsing support.</li>
   <li><strong>Discovery &amp; Filtering:</strong> Home feed with animated promotional banners, categories grid, popular services, and an <em>Advanced Filter Sheet</em> allowing customers to filter by price range slider, minimum rating (3+, 4+, 4.5+), and instant availability.</li>
   <li><strong>Provider Comparison Matrix:</strong> On any service page, customers can select 2 to 3 professionals and view a side-by-side comparison matrix showing their prices, add-on costs, ratings, experience, free slots, and warranty terms.</li>
-  <li><strong>Checkout &amp; Payments:</strong> Multi-slot reservation, saved addresses with an OpenStreetMap pin, coupon application, dynamic surge calculation, membership discounts, and 8 payment methods.</li>
+  <li><strong>Checkout &amp; Payments:</strong> Multi-slot reservation, saved addresses with an OpenStreetMap pin, coupon and referral coupon codes, dynamic surge calculation, membership discounts, and payment to the provider in cash on site.</li>
   <li><strong>Post-Booking Fulfillment:</strong> Live status timeline, multi-party in-job booking chat with photo sharing, Agora in-app voice calling, self-service rescheduling, extra charge approval, and digital PDF invoice download.</li>
-  <li><strong>Account &amp; Loyalty:</strong> Digital wallet with instant top-ups, Refer &amp; Earn sharing, VIP membership subscriptions, support tickets with photo uploads, and light/dark theme toggle.</li>
+  <li><strong>Account &amp; Loyalty:</strong> Refer &amp; Earn sharing with a list of earned referral coupons, VIP membership subscriptions paid online, support tickets with photo uploads, and light/dark theme toggle.</li>
 </ul>
-<div class="phones"><figure><img src="assets/screenshots/apps/c01-sign-in.png" alt="Sign in by phone code, email, Google or Apple, or browse as a guest." loading="lazy"><figcaption>Figure 38: Sign in by phone code, email, Google or Apple, or browse as a guest.</figcaption></figure><figure><img src="assets/screenshots/apps/c02-home.png" alt="Home: the customer&#x27;s area, search, offers and categories." loading="lazy"><figcaption>Figure 39: Home: the customer's area, search, offers and categories.</figcaption></figure><figure><img src="assets/screenshots/apps/c05-professionals.png" alt="Professionals for a service, sorted by price or distance." loading="lazy"><figcaption>Figure 40: Professionals for a service, sorted by price or distance.</figcaption></figure><figure><img src="assets/screenshots/apps/c08-tracking.png" alt="Live tracking and the booking timeline." loading="lazy"><figcaption>Figure 41: Live tracking and the booking timeline.</figcaption></figure><figure><img src="assets/screenshots/apps/c10-wallet.png" alt="The customer wallet." loading="lazy"><figcaption>Figure 42: The customer wallet.</figcaption></figure><figure><img src="assets/screenshots/apps/c12-arabic.png" alt="The same app in Arabic, right to left." loading="lazy"><figcaption>Figure 43: The same app in Arabic, right to left.</figcaption></figure></div>
+<div class="phones"><figure><img src="assets/screenshots/apps/c01-sign-in.png" alt="Sign in by phone code, email, Google or Apple, or browse as a guest." loading="lazy"><figcaption>Figure 38: Sign in by phone code, email, Google or Apple, or browse as a guest.</figcaption></figure><figure><img src="assets/screenshots/apps/c02-home.png" alt="Home: the customer&#x27;s area, search, offers and categories." loading="lazy"><figcaption>Figure 39: Home: the customer's area, search, offers and categories.</figcaption></figure><figure><img src="assets/screenshots/apps/c05-professionals.png" alt="Professionals for a service, sorted by price or distance." loading="lazy"><figcaption>Figure 40: Professionals for a service, sorted by price or distance.</figcaption></figure><figure><img src="assets/screenshots/apps/c08-tracking.png" alt="Live tracking and the booking timeline." loading="lazy"><figcaption>Figure 41: Live tracking and the booking timeline.</figcaption></figure><figure><img src="assets/screenshots/apps/c10-checkout.png" alt="Checkout: pay the provider in cash on site." loading="lazy"><figcaption>Figure 42: Checkout: pay the provider in cash on site.</figcaption></figure><figure><img src="assets/screenshots/apps/c12-arabic.png" alt="The same app in Arabic, right to left." loading="lazy"><figcaption>Figure 43: The same app in Arabic, right to left.</figcaption></figure></div>
 
 <h3 id="provider-app-guide">Provider Partner App Walkthrough</h3>
 <p>The <em>Servizify Partner</em> application (<code>servizify_provider</code>) empowers local businesses to operate and scale their services:</p>
@@ -1271,10 +1279,10 @@ GOOGLE_IOS_CLIENT_ID=
   <li><strong>Service Offerings &amp; Catalog:</strong> Manage service offerings, customize unit prices within platform boundaries, and set add-on unit pricing.</li>
   <li><strong>Job Execution Hub:</strong> Real-time incoming bookings feed, accept/reject controls, customer reschedule request approval, job lifecycle transitions (<em>On the way</em>, <em>In progress</em>, <em>Completed</em>), on-site extra charges submission, and customer signature collection.</li>
   <li><strong>Team Management:</strong> Invite, activate, suspend, and assign servicemen to bookings.</li>
-  <li><strong>Financial Dashboard:</strong> Real-time overview of spendable balance, held escrow balance, cash commission owed, transaction history, and payout withdrawal requests.</li>
+  <li><strong>Commission Dues:</strong> The <strong>Dues</strong> tab shows the commission owed from cash jobs, the cash limit, monthly and total figures, and the statement, with <strong>Pay Dues</strong> to pay online. A notice appears when the provider owes more than the cash limit and is hidden from new bookings.</li>
   <li><strong>Reviews &amp; Reputation:</strong> Customer feedback feed with ability to submit public provider replies.</li>
 </ul>
-<div class="phones"><figure><img src="assets/screenshots/apps/p01-dashboard.png" alt="Dashboard: online switch, today&#x27;s jobs, earnings and rating." loading="lazy"><figcaption>Figure 44: Dashboard: online switch, today's jobs, earnings and rating.</figcaption></figure><figure><img src="assets/screenshots/apps/p02-requests.png" alt="A new request with its answer timer." loading="lazy"><figcaption>Figure 45: A new request with its answer timer.</figcaption></figure><figure><img src="assets/screenshots/apps/p03-job-detail.png" alt="A job&#x27;s steps, customer and assigned serviceman." loading="lazy"><figcaption>Figure 46: A job's steps, customer and assigned serviceman.</figcaption></figure><figure><img src="assets/screenshots/apps/p04-wallet.png" alt="Wallet: balance, held earnings and commission owed." loading="lazy"><figcaption>Figure 47: Wallet: balance, held earnings and commission owed.</figcaption></figure></div>
+<div class="phones"><figure><img src="assets/screenshots/apps/p01-dashboard.png" alt="Dashboard: online switch, today&#x27;s jobs, earnings and rating." loading="lazy"><figcaption>Figure 44: Dashboard: online switch, today's jobs, earnings and rating.</figcaption></figure><figure><img src="assets/screenshots/apps/p02-requests.png" alt="A new request with its answer timer." loading="lazy"><figcaption>Figure 45: A new request with its answer timer.</figcaption></figure><figure><img src="assets/screenshots/apps/p03-job-detail.png" alt="A job&#x27;s steps, customer and assigned serviceman." loading="lazy"><figcaption>Figure 46: A job's steps, customer and assigned serviceman.</figcaption></figure><figure><img src="assets/screenshots/apps/p04-dues.png" alt="Dues: commission owed, the cash limit and the statement." loading="lazy"><figcaption>Figure 47: Dues: commission owed, the cash limit and the statement.</figcaption></figure></div>
 
 <h3 id="serviceman-app-guide">Serviceman Pro App Walkthrough</h3>
 <p>The <em>Serviceman Pro</em> application (<code>servizify_serviceman</code>) is a dedicated companion tool for field technicians:</p>
@@ -1422,12 +1430,16 @@ flutter build appbundle --release
     <tr><td><code>GET</code></td><td><code>/api/v1/services/{id}/compare</code></td><td>Public</td><td>Compares 2-3 providers offering a service (price, add-ons, rating, slots).</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/auth/otp/send</code></td><td>Public</td><td>Dispatches 6-digit phone verification OTP code.</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/auth/otp/verify</code></td><td>Public</td><td>Verifies OTP and returns user Sanctum bearer token.</td></tr>
-    <tr><td><code>POST</code></td><td><code>/api/v1/bookings</code></td><td>Customer</td><td>Creates a booking (slot validation, surge multiplier, coupon, gateway hold).</td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/v1/bookings</code></td><td>Customer</td><td>Creates a booking (slot validation, surge multiplier, coupon). Paid in cash on site; the booking starts as <code>pending</code>.</td></tr>
+    <tr><td><code>GET</code></td><td><code>/api/v1/me/referral</code></td><td>Customer</td><td>Referral code, invited friends and the customer's personal referral coupons.</td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/v1/me/membership</code></td><td>Customer</td><td>Buys a membership through an online gateway; returns a <code>payment</code> to open in the WebView.</td></tr>
     <tr><td><code>GET|POST</code></td><td><code>/api/v1/bookings/{id}/chat</code></td><td>Customer</td><td>Fetches or posts messages/attachments in the in-job booking chat.</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/bookings/{id}/calls</code></td><td>Customer</td><td>Generates Agora RTC token and initiates in-app voice call.</td></tr>
     <tr><td><code>GET</code></td><td><code>/api/v1/provider/dashboard</code></td><td>Provider</td><td>Provider earnings summary, performance stats, upcoming job alerts.</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/status</code></td><td>Provider</td><td>Advances job status (accept, on the way, in progress, complete).</td></tr>
-    <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/extra-charges</code></td><td>Provider</td><td>Submits on-site extra charge for customer approval.</td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/extra-charges</code></td><td>Provider</td><td>Submits on-site extra charge for customer approval (paid in cash at the visit).</td></tr>
+    <tr><td><code>GET</code></td><td><code>/api/v1/provider/wallet</code></td><td>Provider</td><td>Commission dues summary: balance, amount owed, cash limit and monthly and total figures.</td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/v1/provider/wallet/pay-dues</code></td><td>Provider</td><td>Starts an online dues payment, capped at what is owed; returns a <code>payment</code> to open in the WebView.</td></tr>
     <tr><td><code>PUT</code></td><td><code>/api/v1/provider/me/base-location</code></td><td>Provider</td><td>Saves the provider's base location pin, used for distance filters and nearest sort.</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/location</code></td><td>Provider</td><td>Shares the provider's live GPS point from on the way until the job is completed (when no serviceman is assigned).</td></tr>
     <tr><td><code>GET</code></td><td><code>/api/v1/serviceman/jobs</code></td><td>Serviceman</td><td>Lists assigned field jobs for the authenticated serviceman.</td></tr>
@@ -1537,7 +1549,7 @@ Authorization: Bearer &lt;customer token&gt;
   "notes": "Ring the bell at the side door"
 }
 </code></pre>
-<p><code>lines[].addons</code> maps an add-on id to its quantity. <code>address_id</code> is one of the customer's saved addresses (<code>POST /api/v1/addresses</code>), and <code>scheduled_at</code> must be a free slot from <code>GET /api/v1/booking-slots</code>. Use <code>POST /api/v1/checkout/quote</code> with the same body to show the price first.</p>
+<p><code>payment_method</code> is optional: the only accepted value is <code>"cod"</code> (pay the provider on site), and it is the default. <code>lines[].addons</code> maps an add-on id to its quantity. <code>address_id</code> is one of the customer's saved addresses (<code>POST /api/v1/addresses</code>), and <code>scheduled_at</code> must be a free slot from <code>GET /api/v1/booking-slots</code>. Use <code>POST /api/v1/checkout/quote</code> with the same body to show the price first.</p>
 <pre><code>HTTP/1.1 201 Created
 
 {
@@ -1613,7 +1625,9 @@ Authorization: Bearer &lt;customer token&gt;
   <li><code>providers</code> &rarr; Belongs to User. Holds business name, zone attachments, commission overrides, and KYC status.</li>
   <li><code>zones</code> &rarr; Polygon geofence definitions with bounding box min/max latitudes and longitudes.</li>
   <li><code>bookings</code> &rarr; Core fulfillment order holding items, delivery address, timeline events, financial settlement snapshots.</li>
-  <li><code>wallets</code> & <code>wallet_transactions</code> &rarr; Double-entry immutable ledger tracking spendable and held escrow balances.</li>
+  <li><code>wallets</code> & <code>wallet_transactions</code> &rarr; Provider commission dues ledger: append-only lines for commission, dues payments, admin adjustments and dispute penalties. Customers have no balance.</li>
+  <li><code>payments</code> &rarr; Online gateway payments to the platform: provider dues and customer memberships.</li>
+  <li><code>coupons</code> &rarr; Promo coupons; a coupon with a <code>user_id</code> is a personal referral coupon usable only by that customer.</li>
   <li><code>chats</code> & <code>chat_messages</code> &rarr; In-job multi-party communication threads with attachment links.</li>
   <li><code>calls</code> &rarr; Agora voice call records tracking duration, caller roles, and statuses.</li>
 </ul>
@@ -1645,9 +1659,14 @@ Authorization: Bearer &lt;customer token&gt;
       <td>Upload your service account JSON in <code>Super Admin &rarr; Firebase Configuration</code>, add the <code>FIREBASE_*</code> keys to the app's <code>assets/.env</code>, and ensure your queue worker is running.</td>
     </tr>
     <tr>
-      <td><strong>Unpaid Bookings Not Canceling</strong></td>
-      <td>System cron scheduler is not running.</td>
+      <td><strong>Abandoned Dues or Membership Payments Stay Pending</strong></td>
+      <td>System cron scheduler is not running, so <code>servizify:expire-payments</code> never runs.</td>
       <td>Ensure <code>* * * * * php artisan schedule:run</code> is active in system crontab.</td>
+    </tr>
+    <tr>
+      <td><strong>A Provider Is Missing From Search and Checkout</strong></td>
+      <td>The provider owes more commission than the Cash Due Limit.</td>
+      <td>The provider pays its dues from the <strong>Dues</strong> tab of the Provider app, or an admin records an adjustment in <strong>Admin &rarr; Finance &rarr; Provider dues</strong>. See <a href="#cod-cash-limit">Cash Due Limit</a>.</td>
     </tr>
     <tr>
       <td><strong>Flutter "Network Error" on Launch</strong></td>
@@ -1685,7 +1704,13 @@ Authorization: Bearer &lt;customer token&gt;
   <details>
     <summary>How do refunds work on canceled or disputed bookings?</summary>
     <div>
-      <p>Per marketplace standards, refunds are credited directly to the customer's in-app digital wallet. Customers can immediately reuse wallet credits for future bookings or top up funds for larger jobs.</p>
+      <p>Customers pay the provider in cash only after the job is done, so a canceled booking has nothing to refund, and there is no cancellation fee. For a dispute, the admin records the outcome and any refund the customer and the provider agreed on; the provider pays that refund to the customer directly, and the admin can add an optional penalty to the provider's dues. See <a href="#customer-disputes">Customer Disputes</a>.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Does the platform hold customer or provider money?</summary>
+    <div>
+      <p>No. Customers pay providers in cash on site. The only online payments go to the platform for its own fees: provider commission dues and customer memberships. Customers have no balance on the platform, and nothing is paid out to providers.</p>
     </div>
   </details>
 </div>
@@ -1799,7 +1824,7 @@ Authorization: Bearer &lt;customer token&gt;
 <h3 id="third-party-costs">Third-Party Costs</h3>
 <p>Your purchase covers the Servizify source code only. Services from other companies are billed by them, under their own terms, and are <strong>not included</strong>:</p>
 <ul>
-  <li><strong>Payment gateways:</strong> transaction fees and any account or setup fees (Stripe, PayPal, Razorpay, SSLCommerz, bKash, Nagad).</li>
+  <li><strong>Payment gateways:</strong> transaction fees and any account or setup fees (Stripe, PayPal, Razorpay, SSLCommerz, bKash, Nagad), for the provider dues and membership payments they take.</li>
   <li><strong>SMS:</strong> per-message charges for sign-in codes and alerts (Twilio, SSL Wireless, MSG91, BulkSMSBD).</li>
   <li><strong>Email:</strong> your SMTP or email-sending service.</li>
   <li><strong>Firebase:</strong> push messaging and phone sign-in; phone verification can be billed depending on your Firebase plan and volume.</li>
@@ -1815,10 +1840,10 @@ Authorization: Bearer &lt;customer token&gt;
 <ul>
   <li><strong>Core:</strong> Laravel 13 REST API with Sanctum, Blade + Tailwind CSS + Alpine.js admin panel with role-based permissions, and three Flutter apps (Customer, Provider, Serviceman).</li>
   <li><strong>Catalog &amp; areas:</strong> polygon service zones drawn on a Leaflet map, two-level categories, services with price ranges, warranties and quantity add-ons.</li>
-  <li><strong>Bookings:</strong> slot booking, provider acceptance, servicemen dispatch, on-site extra charges, before/after photos, customer signature, recurring bookings and customer rescheduling with provider approval.</li>
-  <li><strong>Customer features:</strong> provider comparison, advanced filters and favorites, membership plans, Refer &amp; Earn, wallet, PDF invoices, support tickets and disputes with photo attachments.</li>
+  <li><strong>Bookings:</strong> slot booking paid in cash to the provider on site with no cancellation fee, provider acceptance, servicemen dispatch, on-site extra charges, before/after photos, customer signature, recurring bookings and customer rescheduling with provider approval.</li>
+  <li><strong>Customer features:</strong> provider comparison, advanced filters and favorites, membership plans paid online, Refer &amp; Earn with personal referral coupons, PDF invoices, support tickets and disputes with photo attachments.</li>
   <li><strong>Communication:</strong> in-job multi-party chat with photos, Agora in-app voice calls with CallKit full-screen ringing, push notifications and campaigns.</li>
-  <li><strong>Finance:</strong> wallet ledger, commissions, escrow release, cash-on-delivery limits, withdrawals, and payment gateways (Stripe, PayPal, Razorpay, SSLCommerz, bKash, Nagad) with server-side verification of every result.</li>
+  <li><strong>Finance:</strong> provider commission dues ledger, commissions with platform-funded discounts capped at the commission, a cash due limit that hides providers with unpaid dues from new bookings, dispute outcomes with optional dues penalties, and 6 payment gateways (Stripe, PayPal, Razorpay, SSLCommerz, bKash, Nagad) for provider dues and memberships, with server-side verification of every result. The platform never holds or transfers customer or provider money.</li>
   <li><strong>Live demo:</strong> read-only demo mode with a fixed sign-in code and an hourly reset, New York demo data in US dollars, and CORS limited to configured origins.</li>
   <li><strong>Compliance:</strong> public web account deletion page (<code>/account/delete</code>), iOS privacy manifests and documented Google Play location declarations.</li>
 </ul>
