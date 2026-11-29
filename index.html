@@ -1122,7 +1122,7 @@ stopwaitsecs=3600
   <li>In the same Firebase project, under <strong>Project settings &rarr; Your apps</strong>, add an Android app and an iOS app for each mobile app you publish, and copy their keys into that app's <code>assets/.env</code> (<code>FIREBASE_PROJECT_ID</code>, <code>FIREBASE_SENDER_ID</code>, <code>FIREBASE_ANDROID_API_KEY</code>, <code>FIREBASE_ANDROID_APP_ID</code>, <code>FIREBASE_IOS_API_KEY</code>, <code>FIREBASE_IOS_APP_ID</code>). See <a href="#mobile-environment">Connecting to Backend</a>.</li>
 </ol>
 <div class="note">
-  <strong>No Firebase files in the apps:</strong> the Flutter apps need no <code>google-services.json</code> or <code>GoogleService-Info.plist</code>. Firebase is optional: it starts only when <code>assets/.env</code> has all four keys for the platform, and without them (or with wrong keys) the app runs without push notifications and, in the Customer app, without Firebase phone sign-in.
+  <strong>No Firebase files in the apps:</strong> the Flutter apps need no <code>google-services.json</code> or <code>GoogleService-Info.plist</code>. Firebase is optional: it starts only when <code>assets/.env</code> has all four keys for the platform, and without them (or with wrong keys) the app runs without push notifications and without Firebase phone sign-in.
 </div>
 <p><em>Project and app names in the Firebase screenshots are examples; IDs are hidden.</em></p>
 <figure><img src="assets/screenshots/firebase/firebase1.png" alt="Create a Firebase project." loading="lazy"><figcaption>Figure 27: Create a Firebase project.</figcaption></figure>
@@ -1240,10 +1240,10 @@ API_BASE_URL=https://marketplace.yourdomain.com/api/v1
 # The Android emulator reaches your computer at 10.0.2.2:
 # API_BASE_URL=http://10.0.2.2:8001/api/v1
 
-# Optional: a different URL for the iOS simulator. Leave out for release builds.
-API_BASE_URL_IOS=http://localhost:8001/api/v1
+# Optional, debug runs only: a different URL for the iOS simulator.
+# API_BASE_URL_IOS=http://localhost:8001/api/v1
 
-# Optional: push notifications (all apps) and Firebase phone sign-in (Customer app).
+# Optional: push notifications and Firebase phone sign-in (all apps).
 # Leave empty and the app runs without Firebase.
 FIREBASE_PROJECT_ID=
 FIREBASE_SENDER_ID=
@@ -1256,7 +1256,7 @@ FIREBASE_IOS_APP_ID=
 GOOGLE_SERVER_CLIENT_ID=
 GOOGLE_IOS_CLIENT_ID=
 </code></pre>
-<p>The Customer app also has <code>ios/Flutter/Secrets.xcconfig.example</code>: copy it to <code>Secrets.xcconfig</code> and fill in <code>FIREBASE_ENCODED_APP_ID</code> (Firebase phone sign-in on iOS) and <code>GOOGLE_REVERSED_CLIENT_ID</code> (Google sign-in on iOS) only if you use them. The comments in each <code>.env.example</code> explain where every key comes from.</p>
+<p>Each app also has <code>ios/Flutter/Secrets.xcconfig.example</code>: copy it to <code>Secrets.xcconfig</code> and fill in <code>FIREBASE_ENCODED_APP_ID</code> (Firebase phone sign-in on iOS) and, in the Customer app, <code>GOOGLE_REVERSED_CLIENT_ID</code> (Google sign-in on iOS) only if you use them. The comments in each <code>.env.example</code> explain where every key comes from.</p>
 <figure><img src="assets/screenshots/setup/m00-api-base-url.png" alt="assets/.env in Android Studio: set API_BASE_URL (and API_BASE_URL_IOS for the iOS simulator)." loading="lazy"><figcaption>Figure 37: <code>assets/.env</code> in Android Studio: set <code>API_BASE_URL</code> (and <code>API_BASE_URL_IOS</code> for the iOS simulator).</figcaption></figure>
 
 <h3 id="customer-app-guide">Customer App Walkthrough</h3>
