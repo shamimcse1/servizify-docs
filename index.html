@@ -1438,8 +1438,8 @@ flutter build appbundle --release
     <tr><td><code>GET</code></td><td><code>/api/v1/provider/dashboard</code></td><td>Provider</td><td>Provider earnings summary, performance stats, upcoming job alerts.</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/status</code></td><td>Provider</td><td>Advances job status (accept, on the way, in progress, complete).</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/extra-charges</code></td><td>Provider</td><td>Submits on-site extra charge for customer approval (paid in cash at the visit).</td></tr>
-    <tr><td><code>GET</code></td><td><code>/api/v1/provider/wallet</code></td><td>Provider</td><td>Commission dues summary: balance, amount owed, cash limit and monthly and total figures.</td></tr>
-    <tr><td><code>POST</code></td><td><code>/api/v1/provider/wallet/pay-dues</code></td><td>Provider</td><td>Starts an online dues payment, capped at what is owed; returns a <code>payment</code> to open in the WebView.</td></tr>
+    <tr><td><code>GET</code></td><td><code>/api/v1/provider/dues</code></td><td>Provider</td><td>Commission dues summary: balance, amount owed, cash limit and monthly and total figures.</td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/v1/provider/dues/pay</code></td><td>Provider</td><td>Starts an online dues payment, capped at what is owed; returns a <code>payment</code> to open in the WebView.</td></tr>
     <tr><td><code>PUT</code></td><td><code>/api/v1/provider/me/base-location</code></td><td>Provider</td><td>Saves the provider's base location pin, used for distance filters and nearest sort.</td></tr>
     <tr><td><code>POST</code></td><td><code>/api/v1/provider/jobs/{id}/location</code></td><td>Provider</td><td>Shares the provider's live GPS point from on the way until the job is completed (when no serviceman is assigned).</td></tr>
     <tr><td><code>GET</code></td><td><code>/api/v1/serviceman/jobs</code></td><td>Serviceman</td><td>Lists assigned field jobs for the authenticated serviceman.</td></tr>
